@@ -29,7 +29,7 @@ test("related properties come in pages until every other property is shown", asy
   assert.equal(last.hasMore, false);
 });
 
-test("preferences apply in order: city, micro-market, type, price, seats", async () => {
+test("scores follow the order: city, micro-market, type, price, seats", async () => {
   const item = (id, city, micromarket, officeType, monthlyCostPerSeat, NoOfSeatsOffered) =>
     ({ id, name: id, city, micromarket, officeType, monthlyCostPerSeat, NoOfSeatsOffered });
   const managed = "Managed Office/Co-working";
@@ -46,6 +46,6 @@ test("preferences apply in order: city, micro-market, type, price, seats", async
   ]);
   const { items } = await getRelatedPage(current, { limit: 20 });
   assert.deepEqual(items.map((entry) => entry.id), [
-    "near-seats", "few-seats", "dear", "no-price", "other-type", "other-market", "other-city",
+    "dear", "near-seats", "few-seats", "no-price", "other-type", "other-market", "other-city",
   ]);
 });
