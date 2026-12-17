@@ -1122,7 +1122,7 @@ export default function PropertyDetailClient({
                     You Might Also Be Interested In
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    All available listings, starting with the closest match by location, type and rent.
+                    All available listings, closest matches first: city, micro-market, office type, price, then seats.
                   </p>
                 </div>
 

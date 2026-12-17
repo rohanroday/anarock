@@ -28,3 +28,24 @@ test("related properties come in pages until every other property is shown", asy
   assert.deepEqual(last.items.map((item) => item.id), ["5"]);
   assert.equal(last.hasMore, false);
 });
+
+test("preferences apply in order: city, micro-market, type, price, seats", async () => {
+  const item = (id, city, micromarket, officeType, monthlyCostPerSeat, NoOfSeatsOffered) =>
+    ({ id, name: id, city, micromarket, officeType, monthlyCostPerSeat, NoOfSeatsOffered });
+  const managed = "Managed Office/Co-working";
+  const current = item("current", "Pune", "Baner", managed, 10000, 100);
+  setPropertiesForTesting([
+    current,
+    item("other-city", "Delhi", "Baner", managed, 10000, 100),
+    item("other-market", "Pune", "Kharadi", managed, 10000, 100),
+    item("other-type", "Pune", "Baner", "Conventional", 10000, 100),
+    item("dear", "Pune", "Baner", managed, 15000, 100),
+    item("no-price", "Pune", "Baner", managed, null, 100),
+    item("few-seats", "Pune", "Baner", managed, 10000, 20),
+    item("near-seats", "Pune", "Baner", managed, 10800, 110),
+  ]);
+  const { items } = await getRelatedPage(current, { limit: 20 });
+  assert.deepEqual(items.map((entry) => entry.id), [
+    "near-seats", "few-seats", "dear", "no-price", "other-type", "other-market", "other-city",
+  ]);
+});
