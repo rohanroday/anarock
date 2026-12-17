@@ -1,6 +1,5 @@
 # Dependencies
 /node_modules
-package-lock.json
 
 # Logs
 catalyst-debug.log*
@@ -17,7 +16,14 @@ anarock/.next/
 anarock/out/
 
 # Environment files
-.env*.local
+.env
+.env.*
+!.env.example
+*.env
+env.download*
+
+# Hosting
+.vercel
 
 # OS files
 .DS_Store
