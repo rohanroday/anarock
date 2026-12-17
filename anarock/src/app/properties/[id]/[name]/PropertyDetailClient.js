@@ -1143,7 +1143,7 @@ export default function PropertyDetailClient({
                   <div
                     ref={(node) => { relatedRowsRef.current[0] = node; }}
                     onScroll={handleRelatedScroll}
-                    className="-mx-1 flex gap-3.5 overflow-x-auto px-1 pb-3 pt-1 snap-x snap-mandatory scrollbar-none sm:gap-4"
+                    className="-mx-1 flex gap-3.5 overflow-x-auto px-1 pb-3 pt-1 snap-x snap-mandatory scrollbar-row sm:gap-4"
                   >
                     {row1.map((item) => (
                       <div
@@ -1202,7 +1202,7 @@ export default function PropertyDetailClient({
                   <div
                     ref={(node) => { relatedRowsRef.current[1] = node; }}
                     onScroll={handleRelatedScroll}
-                    className=" flex gap-3.5 overflow-x-auto px-1 pb-3 pt-1 snap-x snap-mandatory scrollbar-none sm:gap-4"
+                    className=" flex gap-3.5 overflow-x-auto px-1 pb-3 pt-1 snap-x snap-mandatory scrollbar-row sm:gap-4"
                   >
                     {row2.map((item) => (
                       <div
