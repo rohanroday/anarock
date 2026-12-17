@@ -8,7 +8,7 @@ import {
     ChevronDown,
     Menu,
     X,
-    ArrowUpRight,
+    ArrowRight,
     Check,
     Heart,
     ChevronRight,
@@ -294,7 +294,7 @@ export default function Navbar() {
                                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#A054A0] py-2.5 text-[13px] font-bold text-white shadow-md transition-all duration-200 hover:bg-[#8d478d] active:scale-95"
                               >
                                 <span>View All Services</span>
-                                <ArrowUpRight size={15} strokeWidth={2} />
+                                <ArrowRight size={15} strokeWidth={2} />
                               </Link>
                             </div>
                           </div>
@@ -388,7 +388,7 @@ export default function Navbar() {
                 >
                   <span className="relative z-10">Request Callback</span>
 
-                  <ArrowUpRight
+                  <ArrowRight
                     size={16}
                     strokeWidth={2}
                     className="relative z-10 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 min-[1920px]:h-5 min-[1920px]:w-5"
@@ -488,7 +488,7 @@ export default function Navbar() {
                               className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#A054A0] py-2 text-[13px] font-bold text-white shadow-md"
                             >
                               <span>View All Services</span>
-                              <ArrowUpRight size={14} />
+                              <ArrowRight size={14} />
                             </Link>
                           </div>
                         )}
@@ -513,7 +513,7 @@ export default function Navbar() {
                           }`}
                       >
                         <span>{item.label}</span>
-                        <ArrowUpRight
+                        <ArrowRight
                           size={18}
                           strokeWidth={2}
                           className="opacity-40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-[#A054A0]"
@@ -536,7 +536,7 @@ export default function Navbar() {
                         }`}
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight
+                      <ArrowRight
                         size={18}
                         strokeWidth={2}
                         className="opacity-40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-[#A054A0]"
@@ -643,7 +643,7 @@ export default function Navbar() {
                   className="group relative flex h-[48px] w-full items-center justify-between overflow-hidden rounded-lg bg-[#A054A0] px-5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-[#8d478d] hover:shadow-lg active:scale-98 sm:text-[15px]"
                 >
                   <span className="relative z-10">Request a Callback</span>
-                  <ArrowUpRight
+                  <ArrowRight
                     size={20}
                     strokeWidth={2}
                     className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

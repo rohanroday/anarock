@@ -5,7 +5,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -832,7 +832,7 @@ export default function EnquiryDialog({ onClose, currencyCode, unit }) {
                     className="group relative mt-6 flex h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#A054A0] text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-[#8d478d] hover:shadow-lg active:scale-98 sm:h-[50px] sm:text-[15px] 2xl:h-[58px] 2xl:text-[17px]"
                   >
                     <span className="relative z-10">Next</span>
-                    <ArrowUpRight
+                    <ArrowRight
                       size={18}
                       strokeWidth={2}
                       className="relative z-10 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 2xl:h-6 2xl:w-6"
@@ -950,7 +950,7 @@ export default function EnquiryDialog({ onClose, currencyCode, unit }) {
                           <span className="relative z-10">
                             Submit Enquiry
                           </span>
-                          <ArrowUpRight
+                          <ArrowRight
                             size={18}
                             strokeWidth={2}
                             className="relative z-10 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 2xl:h-6 2xl:w-6"

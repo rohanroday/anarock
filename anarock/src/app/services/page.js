@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 
 import {
-  ArrowUpRight,
+  ArrowRight,
   ChevronRight,
   ChevronLeft,
   Plus,
@@ -623,7 +623,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                 href="#enquiry"
                 className="mt-8 inline-flex items-center gap-2 border border-[#D5ADD5] px-5 py-3 text-sm font-medium text-[#A054A0] transition-colors hover:bg-[#A054A0] hover:text-white"
               >
-                Enquire <ArrowUpRight size={17} />
+                Enquire <ArrowRight size={17} />
               </a>
             </div>
 
@@ -681,7 +681,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                       href={segment.href}
                       className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#A054A0] hover:gap-3"
                     >
-                      Learn More <ArrowUpRight size={16} />
+                      Learn More <ArrowRight size={16} />
                     </Link>
                   </div>
                 </article>
@@ -756,7 +756,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                             href={item.href}
                             className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold"
                           >
-                            View Report <ArrowUpRight size={16} />
+                            View Report <ArrowRight size={16} />
                           </Link>
                           <div className="flex gap-3">
                             <a
@@ -803,7 +803,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                             href={item.href}
                             className="inline-flex items-center gap-2 text-sm font-semibold text-[#A054A0]"
                           >
-                            View Report <ArrowUpRight size={16} />
+                            View Report <ArrowRight size={16} />
                           </Link>
                         </div>
                       </div>
@@ -837,7 +837,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                 href="/insights"
                 className="inline-flex items-center gap-2 border border-[#D5ADD5] px-6 py-3 text-sm font-medium text-[#A054A0] transition hover:bg-[#A054A0] hover:text-white"
               >
-                View all <ArrowUpRight size={16} />
+                View all <ArrowRight size={16} />
               </Link>
             </div>
           </div>
@@ -874,7 +874,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                       aria-label={`${leader.name} LinkedIn`}
                       className="inline-flex h-8 w-8 items-center justify-center hover:text-[#7D397D]"
                     >
-                      <ArrowUpRight size={15} />{" "}
+                      <ArrowRight size={15} />{" "}
                     </a>
                     <a
                       href="#enquiry"
@@ -906,7 +906,7 @@ function CommercialLeasingAndAdvisoryPageContent() {
                 href="/#enquiry"
                 className="mt-5 inline-flex items-center gap-2 bg-[#A054A0] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#863F86]"
               >
-                Enquire <ArrowUpRight size={17} />
+                Enquire <ArrowRight size={17} />
               </Link>
             </div>
             <LocalImage

@@ -185,6 +185,7 @@ export default function ListYourPropertyPage() {
         const email = String(form.email || "").trim();
 
         if (!contactName) nextErrors.contactName = "Please enter your contact name.";
+        else if (/[<>]/.test(contactName)) nextErrors.contactName = "Please remove the < and > characters.";
         if (!phone) {
             nextErrors.phone = "Phone number is required.";
         } else if (!isValidPhone(phone, phoneCountry)) {

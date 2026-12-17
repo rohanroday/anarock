@@ -4,6 +4,8 @@ import {
   normalizePhone,
   isValidPhone,
   isValidEmail,
+  hasMarkup,
+  MARKUP_MESSAGE,
   findCityId,
   mapLocationToLeadOwnerTeam,
 } from "@/lib/leadCommon";
@@ -193,6 +195,10 @@ export async function POST(request) {
 
     if (!firstName && !lastName) {
       return badRequest("Name is required.");
+    }
+
+    if (hasMarkup(body?.name, body?.firstName, body?.lastName, body?.company)) {
+      return badRequest(MARKUP_MESSAGE);
     }
 
     if (!fullPhone) {

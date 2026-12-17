@@ -757,7 +757,7 @@ export default function HeroSection({ locationData }) {
                     value={minBudget}
                     onChange={handleMinBudgetChange}
                     placeholder={
-                      isRentBased ? "Rent/month" : "Seat Price/month"
+                      isRentBased ? `Rent/${areaUnit}/month` : "Seat Price/month"
                     }
                   />
                 </Field>

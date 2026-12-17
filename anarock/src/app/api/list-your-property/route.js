@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { createRateLimiter, readJsonBody } from "@/lib/requestGuard";
 import { checkFormSubmission } from "@/lib/formProtection";
 import { logger } from "@/lib/logger";
+import { hasMarkup, MARKUP_MESSAGE } from "@/lib/leadCommon";
 
 /* =========================================================
    ZOHO SHEET: every submission is added as a new row
@@ -242,6 +243,9 @@ export async function POST(request) {
             { success: false, message: "Please fill in all required details." },
             { status: 400 },
         );
+    }
+    if (hasMarkup(form.contactName)) {
+        return NextResponse.json({ success: false, message: MARKUP_MESSAGE }, { status: 400 });
     }
     if (!/^\+\d{8,15}$/.test(phone)) {
         return NextResponse.json(

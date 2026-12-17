@@ -20,6 +20,13 @@ export function normalizeText(value) {
     .replace(/\s+/g, " ");
 }
 
+// Names are plain text: reject anything that looks like HTML.
+export function hasMarkup(...values) {
+  return values.some((value) => /[<>]/.test(String(value ?? "").normalize("NFKC")));
+}
+
+export const MARKUP_MESSAGE = "Please remove the < and > characters from the name fields.";
+
 export function normalizePhone(value) {
   return String(value || "")
     .trim()

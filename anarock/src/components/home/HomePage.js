@@ -145,7 +145,28 @@ function GlassField({
   placeholder,
   required = false,
   min,
+  pattern,
+  title,
 }) {
+  const [error, setError] = useState("");
+  const errorId = `${name}-error`;
+  const checkEmail = (input) => {
+    const value = input.value.trim();
+    const message = value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+      ? "Enter a valid email address, e.g. name@company.com."
+      : "";
+    input.setCustomValidity(message);
+    return message;
+  };
+  const emailProps = type === "email"
+    ? {
+      onBlur: (event) => setError(checkEmail(event.target)),
+      onInvalid: (event) => setError(checkEmail(event.target) || event.target.validationMessage),
+      onChange: (event) => { checkEmail(event.target); setError(""); },
+      "aria-invalid": error ? true : undefined,
+      "aria-describedby": error ? errorId : undefined,
+    }
+    : {};
   return (
     <div className="space-y-1.5">
       <label htmlFor={name} className="text-xs font-semibold tracking-wide text-black">
@@ -157,10 +178,16 @@ function GlassField({
         type={type}
         required={required}
         min={min}
+        pattern={pattern}
+        title={title}
+        {...emailProps}
         step={type === "number" ? "any" : undefined}
         placeholder={placeholder}
         className="w-full min-w-0 h-[clamp(2.75rem,5vh,3.5rem)] rounded-xl border border-[#A054A0]/20 bg-white/70 px-4 text-sm font-medium text-black outline-none transition-all duration-200 placeholder:text-black/40 hover:bg-white focus:border-[#A054A0] focus:bg-white focus:ring-[3px] focus:ring-[#A054A0]/10"
       />
+      {error && (
+        <p id={errorId} className="text-xs font-medium text-red-700">{error}</p>
+      )}
     </div>
   );
 }
@@ -215,12 +242,12 @@ function PhoneInput({
               onClick={() => setCountryOpen((prev) => !prev)}
               aria-expanded={countryOpen}
               aria-haspopup="listbox"
+              aria-label={`Country code: ${selectedCountry.name} ${selectedCountry.dial}`}
               className="flex h-full items-center gap-1.5 rounded-l-xl border-r border-[#A054A0]/20 bg-white/60 px-3 text-[13px] sm:text-sm font-semibold text-black outline-none transition-all duration-150 hover:bg-white active:scale-95"
             >
-              {/* <span className="text-[16px] sm:text-[18px] leading-none">
+              <span aria-hidden="true" className="text-[16px] sm:text-[18px] leading-none">
                 {selectedCountry.flag}
-              </span> */}
-              <span className="whitespace-nowrap">{selectedCountry.code}</span>
+              </span>
               <span className="whitespace-nowrap font-medium text-black">{selectedCountry.dial}</span>
               <ChevronDown
                 size={14}
@@ -418,6 +445,8 @@ function PremiumDropdown({ id, name, value, placeholder, options, onChange }) {
       <input type="hidden" id={id} name={name} value={value} />
       <button
         type="button"
+        id={`${id}-button`}
+        aria-labelledby={`${id}-label ${id}-button`}
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -927,6 +956,8 @@ export default function HomePage() {
                       <GlassField
                         label="Full Name"
                         name="name"
+                        pattern="[^<>]*"
+                        title="Please remove the < and > characters."
                         placeholder="Enter your full name"
                         required
                       />
@@ -955,7 +986,7 @@ export default function HomePage() {
                         placeholder="Enter your company name"
                       />
                       <div className="space-y-1.5">
-                        <label htmlFor="requirementType" className="text-xs font-bold tracking-wide text-black">
+                        <label id="requirementType-label" htmlFor="requirementType-button" className="text-xs font-bold tracking-wide text-black">
                           Requirement Type
                         </label>
                         <PremiumDropdown
@@ -971,7 +1002,7 @@ export default function HomePage() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label htmlFor="requirementCity" className="text-xs font-bold tracking-wide text-black">
+                        <label id="requirementCity-label" htmlFor="requirementCity-button" className="text-xs font-bold tracking-wide text-black">
                           Preferred City
                         </label>
                         <PremiumDropdown
@@ -1011,14 +1042,14 @@ export default function HomePage() {
                             name="requirementArea"
                             min="1"
                             type="number"
-                            placeholder="Enter required area in sq.ft"
+                            placeholder="Enter required area in sqft"
                           />
                           <GlassField
-                            label="Rent/sq.ft/Month"
+                            label="Rent/sqft/month"
                             name="requirementRent"
                             min="1"
                             type="number"
-                            placeholder="Enter rent budget per sq.ft/month"
+                            placeholder="Enter rent budget per sqft/month"
                           />
                         </>
                       )}

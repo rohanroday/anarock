@@ -771,7 +771,7 @@ function MarketSection({
       note: changeNote,
     },
     {
-      label: `${quarterPrefix ? `${quarterPrefix} ` : ""}absorption`,
+      label: `${quarterPrefix ? `${quarterPrefix} ` : ""}Absorption`,
       value: formatMillionArea(market?.absorptionMnSqft, unit),
       note: `${unitLabel} leased`,
     },

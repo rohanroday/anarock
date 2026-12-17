@@ -6,6 +6,8 @@ import {
   normalizePhone,
   isValidPhone,
   isValidEmail,
+  hasMarkup,
+  MARKUP_MESSAGE,
   findCityId,
   mapLocationToLeadOwnerTeam,
 } from "@/lib/leadCommon";
@@ -209,6 +211,12 @@ export async function POST(request) {
             const nameParts = fullName.split(" ");
             firstName = nameParts.shift() || "";
             lastName = nameParts.join(" ") || "";
+        }
+        if (hasMarkup(body?.name, body?.firstName, body?.lastName, body?.company)) {
+            return NextResponse.json(
+                { success: false, message: MARKUP_MESSAGE, requestId },
+                { status: 400 },
+            );
         }
         const rawEmail = normalizeText(body?.email);
         const email = isValidEmail(rawEmail) ? rawEmail : "";

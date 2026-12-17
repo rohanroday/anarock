@@ -25,7 +25,7 @@ import {
   TrainFront,
   Plane,
   Heart,
-  ArrowUpRight,
+  ArrowRight,
   Building,
   Send,
 } from "lucide-react";
@@ -1131,7 +1131,7 @@ export default function PropertyDetailClient({
                   className="group inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-800/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-[#A054A0]/50 hover:bg-[#A054A0]/5 hover:text-[#A054A0]"
                 >
                   <span>View All</span>
-                  <ArrowUpRight
+                  <ArrowRight
                     aria-hidden="true"
                     className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />

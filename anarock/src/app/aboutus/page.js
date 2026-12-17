@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { Award, Rocket, Armchair, Mail } from "lucide-react";
 import { useState } from "react";
 import MarketStats from "@/components/home/MarketStats";
@@ -191,7 +191,7 @@ const highlights = [
     },
 ];
 const fadeUp = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20 },
     visible: {
         opacity: 1,
         y: 0,
@@ -260,7 +260,7 @@ function LegacyJourney() {
             className="bg-[#FAF9FA] px-4 pt-12 sm:px-6 sm:pt-16 md:px-8 lg:px-12 lg:pt-20 xl:px-16"
         >
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -291,7 +291,7 @@ function LegacyJourney() {
                         return (
                             <motion.li
                                 key={item.year}
-                                initial={{ opacity: 0, y: 14 }}
+                                initial={{ y: 14 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.4 }}
                                 transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
@@ -377,7 +377,7 @@ function JourneyYear({ item, index, now = false }) {
 
     return (
         <motion.li
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: (index % 5) * 0.06 }}
@@ -420,6 +420,7 @@ function JourneyYear({ item, index, now = false }) {
 
 export default function AboutUsPage() {
     return (
+        <MotionConfig reducedMotion="user">
         <div className="w-full min-w-0 overflow-x-clip text-black">
             <Breadcrumbs items={[{
                 label: "About us", href: "/aboutus",
@@ -487,7 +488,7 @@ export default function AboutUsPage() {
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={{ y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.75 }}
                         className="relative z-10"
@@ -608,7 +609,7 @@ export default function AboutUsPage() {
             >
                 <div className="mx-auto w-full max-w-[1440px] min-w-0">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -657,7 +658,7 @@ export default function AboutUsPage() {
                             return (
                                 <motion.li
                                     key={item.year}
-                                    initial={{ opacity: 0, y: 14 }}
+                                    initial={{ y: 14 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.2 }}
                                     transition={{ duration: 0.45, delay: (index % 2) * 0.05 }}
@@ -755,7 +756,7 @@ export default function AboutUsPage() {
                         {leaders.map((leader, index) => (
                             <motion.article
                                 key={leader.name}
-                                initial={{ opacity: 0, y: 24 }}
+                                initial={{ y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.5, delay: index * 0.08 }}
@@ -817,5 +818,6 @@ export default function AboutUsPage() {
                 </div>
             </section>
         </div>
+        </MotionConfig>
     );
 }
