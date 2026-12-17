@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Cookie, ArrowUpRight } from "lucide-react";
 import { clearStoredLocation } from "@/lib/userLocation";
 import { useStorageValue, writeStorageValue } from "@/lib/browserStore";
+import { useDialog } from "@/lib/useDialog";
 const CONSENT_KEY = "cookie_consent_accepted";
 const CONSENT_EVENT = "cookie-consent-updated";
 
@@ -52,16 +53,20 @@ export default function CookieConsent({ onConsentGiven }) {
     setPreferences(essentialOnly);
     handleSave(essentialOnly);
   };
+  // Escape is the privacy-preserving choice: only essential cookies.
+  const dialogRef = useDialog(show, handleEssentialOnly, { focusFirstField: false });
 
   if (!show) return null;
   return (
-    // Not modal: the page stays usable while the banner is open.
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[1000] flex justify-center p-0 sm:p-4">
+    <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/30 backdrop-blur-sm transition-all p-0 sm:p-4">
       <div
-        role="region"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
         aria-labelledby="cookie-consent-title"
         aria-describedby="cookie-consent-description"
-        className="pointer-events-auto w-full max-h-[60vh] sm:max-h-[92vh] overflow-y-auto bg-white border-t-2 sm:border-2 border-[#8f3d8a] sm:rounded-2xl shadow-[0_-10px_30px_rgba(0,0,0,0.15)] px-4 py-5 sm:px-6 sm:py-6 lg:px-12 lg:py-8 font-medium">
+        tabIndex={-1}
+        className="outline-none w-full max-h-[92vh] overflow-y-auto bg-white border-t-2 sm:border-2 border-[#8f3d8a] sm:rounded-2xl shadow-[0_-10px_30px_rgba(0,0,0,0.15)] px-4 py-5 sm:px-6 sm:py-6 lg:px-12 lg:py-8 font-medium">
         <div className="max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 lg:gap-10">
           <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
             <div className="flex items-center gap-2.5 sm:gap-3">
